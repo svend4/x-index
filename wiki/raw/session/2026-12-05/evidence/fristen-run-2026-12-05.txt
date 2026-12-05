@@ -1,0 +1,173 @@
+Запуски scripts/fristen.py плагина sozialrecht-sachsen. Снимок 2026-12-05. Дословный вывод; файл не правится вручную.
+
+$ fristen.py --selbsttest
+Selbsttest bestanden: Kalender (Ostern, Buß- und Bettag, Reformationsfest) und 7 Fristfälle A–G.
+[код выхода: 0]
+
+$ fristen.py --art widerspruch --post 2026-11-03 --heute 2026-12-05
+{
+  "rechner": "fristen.py 0.1.0",
+  "fristart": "widerspruch",
+  "rechtsgrundlage_fristlauf": "Bekanntgabefiktion: vierter Tag nach Aufgabe zur Post (§ 37 Abs. 2 S. 1 SGB X)",
+  "normen": [
+    "§ 84 Abs. 1 S. 1 SGG",
+    "§ 64 Abs. 1–3 SGG",
+    "§ 37 Abs. 2 SGB X"
+  ],
+  "stand_normpruefung": "2026-11-09",
+  "land": "Sachsen (gesetzliche Feiertage landesweit; Fronleichnam nicht enthalten)",
+  "zusaetzliche_feiertage": [],
+  "varianten": [
+    {
+      "ereignis": "bekanntgabe_fiktion_4_tag",
+      "ereignis_datum": "2026-11-07",
+      "ereignis_wochentag": "Sonnabend",
+      "fristbeginn": "2026-11-08",
+      "frist": "Widerspruch binnen eines Monats nach Bekanntgabe des Verwaltungsakts (§ 84 Abs. 1 S. 1 SGG)",
+      "fristende_rechnerisch": "2026-12-07",
+      "fristende_rechnerisch_wochentag": "Montag",
+      "fristende_feiertag_oder_wochenende": null,
+      "fristende": "2026-12-07",
+      "fristende_wochentag": "Montag",
+      "verschoben_nach_64_abs_3_sgg": false
+    },
+    {
+      "ereignis": "bekanntgabe_fiktion_verschoben",
+      "ereignis_datum": "2026-11-09",
+      "ereignis_wochentag": "Montag",
+      "fristbeginn": "2026-11-10",
+      "frist": "Widerspruch binnen eines Monats nach Bekanntgabe des Verwaltungsakts (§ 84 Abs. 1 S. 1 SGG)",
+      "fristende_rechnerisch": "2026-12-09",
+      "fristende_rechnerisch_wochentag": "Mittwoch",
+      "fristende_feiertag_oder_wochenende": null,
+      "fristende": "2026-12-09",
+      "fristende_wochentag": "Mittwoch",
+      "verschoben_nach_64_abs_3_sgg": false
+    }
+  ],
+  "massgeblich_konservativ": {
+    "fristende": "2026-12-07",
+    "wochentag": "Montag",
+    "aus_variante": "bekanntgabe_fiktion_4_tag",
+    "vorfrist_7_werktage": "2026-11-26",
+    "sicherheitsfrist_3_werktage": "2026-12-02",
+    "resttage_ab_heute": 2,
+    "heute": "2026-12-05"
+  },
+  "hinweise": [
+    "Der vierte Tag nach Aufgabe zur Post ist kein Werktag. Ob sich die Bekanntgabefiktion auf den nächsten Werktag verschiebt (§ 26 Abs. 3 SGB X), ist umstritten; der Rechner zeigt beide Lesarten. Für die Fristwahrung ist das FRÜHERE Fristende maßgeblich.",
+    "Das Datum der Aufgabe zur Post ist oft nicht das Bescheiddatum. Ohne Nachweis (Poststempel, Absendevermerk) vom Bescheiddatum rechnen und das Ergebnis als 'frühestens' behandeln.",
+    "Fristwahrung = Eingang bei der zuständigen Stelle vor Ablauf des Fristendes (24:00 Uhr), nicht Absendung. Bei Einreichung über Dritte (§ 84 Abs. 2 SGG) Eingangsnachweis sichern.",
+    "Dieses Ergebnis ist eine Rechenhilfe. Vor Fristnotierung: Wortlaut der Normen prüfen (Stand der Prüfung: 2026-11-09) und mit einem zweiten Rechner gegenrechnen."
+  ]
+}
+[код выхода: 0]
+
+$ fristen.py --art widerspruch --post 2026-11-03 --zugang 2026-11-04 --heute 2026-12-05
+{
+  "rechner": "fristen.py 0.1.0",
+  "fristart": "widerspruch",
+  "rechtsgrundlage_fristlauf": "tatsächlicher Zugang (§ 37 Abs. 2 S. 3 SGB X: die Fiktion gilt nicht, wenn der Verwaltungsakt später zugegangen ist)",
+  "normen": [
+    "§ 84 Abs. 1 S. 1 SGG",
+    "§ 64 Abs. 1–3 SGG",
+    "§ 37 Abs. 2 SGB X"
+  ],
+  "stand_normpruefung": "2026-11-09",
+  "land": "Sachsen (gesetzliche Feiertage landesweit; Fronleichnam nicht enthalten)",
+  "zusaetzliche_feiertage": [],
+  "varianten": [
+    {
+      "ereignis": "bekanntgabe_tatsaechlicher_zugang",
+      "ereignis_datum": "2026-11-04",
+      "ereignis_wochentag": "Mittwoch",
+      "fristbeginn": "2026-11-05",
+      "frist": "Widerspruch binnen eines Monats nach Bekanntgabe des Verwaltungsakts (§ 84 Abs. 1 S. 1 SGG)",
+      "fristende_rechnerisch": "2026-12-04",
+      "fristende_rechnerisch_wochentag": "Freitag",
+      "fristende_feiertag_oder_wochenende": null,
+      "fristende": "2026-12-04",
+      "fristende_wochentag": "Freitag",
+      "verschoben_nach_64_abs_3_sgg": false
+    },
+    {
+      "ereignis": "bekanntgabe_fiktion_4_tag",
+      "ereignis_datum": "2026-11-07",
+      "ereignis_wochentag": "Sonnabend",
+      "fristbeginn": "2026-11-08",
+      "frist": "Widerspruch binnen eines Monats nach Bekanntgabe des Verwaltungsakts (§ 84 Abs. 1 S. 1 SGG)",
+      "fristende_rechnerisch": "2026-12-07",
+      "fristende_rechnerisch_wochentag": "Montag",
+      "fristende_feiertag_oder_wochenende": null,
+      "fristende": "2026-12-07",
+      "fristende_wochentag": "Montag",
+      "verschoben_nach_64_abs_3_sgg": false
+    }
+  ],
+  "massgeblich_konservativ": {
+    "fristende": "2026-12-04",
+    "wochentag": "Freitag",
+    "aus_variante": "bekanntgabe_tatsaechlicher_zugang",
+    "vorfrist_7_werktage": "2026-11-25",
+    "sicherheitsfrist_3_werktage": "2026-12-01",
+    "resttage_ab_heute": -1,
+    "heute": "2026-12-05"
+  },
+  "hinweise": [
+    "Der angegebene Zugang liegt vor dem vierten Tag nach Aufgabe zur Post; maßgeblich bleibt die Fiktion (§ 37 Abs. 2 S. 1 SGB X). Beide Varianten ausgegeben.",
+    "Fristwahrung = Eingang bei der zuständigen Stelle vor Ablauf des Fristendes (24:00 Uhr), nicht Absendung. Bei Einreichung über Dritte (§ 84 Abs. 2 SGG) Eingangsnachweis sichern.",
+    "Dieses Ergebnis ist eine Rechenhilfe. Vor Fristnotierung: Wortlaut der Normen prüfen (Stand der Prüfung: 2026-11-09) und mit einem zweiten Rechner gegenrechnen."
+  ]
+}
+[код выхода: 0]
+
+$ fristen.py --art widerspruch --zustellung 2026-10-13 --heute 2026-12-05
+{"fehler": "Für diese Fristart ist --post (Aufgabe zur Post) oder --zugang (tatsächlicher Zugang) anzugeben."}
+[код выхода: 2]
+
+$ fristen.py --art widerspruch --zugang 2026-10-13 --rbb fehlt --heute 2026-12-05
+{
+  "rechner": "fristen.py 0.1.0",
+  "fristart": "widerspruch",
+  "rechtsgrundlage_fristlauf": "tatsächlicher Zugang (§ 37 Abs. 2 S. 3 SGB X: die Fiktion gilt nicht, wenn der Verwaltungsakt später zugegangen ist)",
+  "normen": [
+    "§ 84 Abs. 1 S. 1 SGG",
+    "§ 64 Abs. 1–3 SGG",
+    "§ 37 Abs. 2 SGB X",
+    "§ 66 Abs. 2 SGG"
+  ],
+  "stand_normpruefung": "2026-11-09",
+  "land": "Sachsen (gesetzliche Feiertage landesweit; Fronleichnam nicht enthalten)",
+  "zusaetzliche_feiertage": [],
+  "varianten": [
+    {
+      "ereignis": "bekanntgabe_tatsaechlicher_zugang",
+      "ereignis_datum": "2026-10-13",
+      "ereignis_wochentag": "Dienstag",
+      "fristbeginn": "2026-10-14",
+      "frist": "ein Jahr (§ 66 Abs. 2 SGG: Rechtsbehelfsbelehrung unterblieben oder unrichtig)",
+      "fristende_rechnerisch": "2027-10-13",
+      "fristende_rechnerisch_wochentag": "Mittwoch",
+      "fristende_feiertag_oder_wochenende": null,
+      "fristende": "2027-10-13",
+      "fristende_wochentag": "Mittwoch",
+      "verschoben_nach_64_abs_3_sgg": false
+    }
+  ],
+  "massgeblich_konservativ": {
+    "fristende": "2027-10-13",
+    "wochentag": "Mittwoch",
+    "aus_variante": "bekanntgabe_tatsaechlicher_zugang",
+    "vorfrist_7_werktage": "2027-10-04",
+    "sicherheitsfrist_3_werktage": "2027-10-08",
+    "resttage_ab_heute": 312,
+    "heute": "2026-12-05"
+  },
+  "hinweise": [
+    "Jahresfrist nur, wenn die Belehrung tatsächlich fehlt oder unrichtig ist – das ist eine Rechtsfrage, die geprüft werden muss. Im Zweifel die Monatsfrist wahren.",
+    "Fristwahrung = Eingang bei der zuständigen Stelle vor Ablauf des Fristendes (24:00 Uhr), nicht Absendung. Bei Einreichung über Dritte (§ 84 Abs. 2 SGG) Eingangsnachweis sichern.",
+    "Dieses Ergebnis ist eine Rechenhilfe. Vor Fristnotierung: Wortlaut der Normen prüfen (Stand der Prüfung: 2026-11-09) und mit einem zweiten Rechner gegenrechnen."
+  ]
+}
+[код выхода: 0]
+

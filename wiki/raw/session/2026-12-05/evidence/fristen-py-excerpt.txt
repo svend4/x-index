@@ -1,0 +1,72 @@
+<!-- Выдержка строк scripts/fristen.py плагина sozialrecht-sachsen (синхронизированная копия), дословно. Снимок 2026-12-05. Файл не правится вручную. -->
+
+"""fristen.py – Fristenrechner für das sozialrechtliche Verfahren (Sachsen).
+
+Nur Standardbibliothek. Ändert nichts, rechnet nur.
+
+Rechenregeln (Wortlaut geprüft am 09.11.2026 über nu:legal, siehe references/anker-normen.md):
+  * Bekanntgabefiktion: § 37 Abs. 2 S. 1 SGB X – ein schriftlicher Verwaltungsakt gilt am
+    VIERTEN Tag nach der Aufgabe zur Post als bekannt gegeben; S. 3: nicht, wenn er später
+    zugegangen ist (dann zählt der tatsächliche Zugang).
+  * Widerspruch: § 84 Abs. 1 S. 1 SGG – binnen eines Monats nach Bekanntgabe.
+  * Klage: § 87 Abs. 1 S. 1, Abs. 2 SGG – binnen eines Monats nach Bekanntgabe des Widerspruchsbescheids.
+  * Berufung: § 151 Abs. 1 SGG – innerhalb eines Monats nach Zustellung des Urteils.
+  * Fristberechnung: § 64 Abs. 1–3 SGG – Lauf beginnt mit dem Tag nach Bekanntgabe/Zustellung;
+    Monatsfrist endet mit Ablauf des Tages, der nach Zahl dem Ereignistag entspricht, fehlt der
+    Tag, mit dem Monat; Ende an Sonnabend/Sonntag/Feiertag → nächster Werktag.
+  * Fehlende oder unrichtige Rechtsbehelfsbelehrung: § 66 Abs. 2 SGG – ein Jahr.
+  * Verschiebung der Bekanntgabefiktion selbst, wenn der 4. Tag auf ein Wochenende/einen
+    Feiertag fällt: in der Praxis verbreitet über § 26 Abs. 3 SGB X; der Rechner gibt BEIDE
+    Lesarten aus und empfiehlt das frühere Fristende (konservativ).
+
+Gesetzliche Feiertage in Sachsen (§ 1 Abs. 1 SächsSFG, Wortlaut geprüft 09.11.2026, Stand 07.05.2025):
+Neujahr, Karfreitag, Ostermontag, Tag der Arbeit, Christi Himmelfahrt, Pfingstmontag, Tag der
+Deutschen Einheit, Reformationsfest (31.10.), Buß- und Bettag (Mittwoch vor dem 23.11.), 1. und
+2. Weihnachtstag. Fronleichnam gilt nur in den durch Rechtsverordnung bestimmten Regionen und ist
+daher NICHT enthalten; mit --feiertag JJJJ-MM-TT lassen sich zusätzliche Tage angeben.
+def bekanntgabe_fiktion(post: dt.date, extra: set) -> dict:
+    """§ 37 Abs. 2 S. 1 SGB X: vierter Tag nach Aufgabe zur Post."""
+    vierter = post + dt.timedelta(days=4)
+    verschoben = naechster_werktag(vierter, extra)
+    if regel["ereignis"] == "zustellung":
+        if not zustellung:
+            raise ValueError("Für diese Fristart ist --zustellung (Datum der Zustellung) anzugeben.")
+        ereignisse["zustellung"] = zustellung
+        grundlage = "Zustellung des Urteils (§ 151 Abs. 1 SGG); Fristlauf ab dem Folgetag (§ 64 Abs. 1 SGG)"
+    else:
+        if zugang:
+            ereignisse["bekanntgabe_tatsaechlicher_zugang"] = zugang
+            grundlage = ("tatsächlicher Zugang (§ 37 Abs. 2 S. 3 SGB X: die Fiktion gilt nicht, wenn der "
+                         "Verwaltungsakt später zugegangen ist)")
+            if post and zugang < post + dt.timedelta(days=4):
+                hinweise.append("Der angegebene Zugang liegt vor dem vierten Tag nach Aufgabe zur Post; "
+                                "maßgeblich bleibt die Fiktion (§ 37 Abs. 2 S. 1 SGB X). Beide Varianten ausgegeben.")
+                fik = bekanntgabe_fiktion(post, extra)
+                ereignisse["bekanntgabe_fiktion_4_tag"] = dt.date.fromisoformat(fik["vierter_tag"])
+        elif post:
+            fik = bekanntgabe_fiktion(post, extra)
+            ereignisse["bekanntgabe_fiktion_4_tag"] = dt.date.fromisoformat(fik["vierter_tag"])
+            if fik["verschoben_auf_werktag"]:
+                ereignisse["bekanntgabe_fiktion_verschoben"] = dt.date.fromisoformat(fik["verschoben_auf_werktag"])
+                hinweise.append("Der vierte Tag nach Aufgabe zur Post ist kein Werktag. Ob sich die Bekanntgabefiktion "
+                                "auf den nächsten Werktag verschiebt (§ 26 Abs. 3 SGB X), ist umstritten; der Rechner "
+                                "zeigt beide Lesarten. Für die Fristwahrung ist das FRÜHERE Fristende maßgeblich.")
+            grundlage = "Bekanntgabefiktion: vierter Tag nach Aufgabe zur Post (§ 37 Abs. 2 S. 1 SGB X)"
+            hinweise.append("Das Datum der Aufgabe zur Post ist oft nicht das Bescheiddatum. Ohne Nachweis (Poststempel, "
+                            "Absendevermerk) vom Bescheiddatum rechnen und das Ergebnis als 'frühestens' behandeln.")
+        else:
+            raise ValueError("Für diese Fristart ist --post (Aufgabe zur Post) oder --zugang (tatsächlicher Zugang) anzugeben.")
+
+    varianten = []
+    for bez, ereignis in ereignisse.items():
+        if rbb == "fehlt":
+            ende_roh = jahresfrist_ende(ereignis)
+            frist_text = "ein Jahr (§ 66 Abs. 2 SGG: Rechtsbehelfsbelehrung unterblieben oder unrichtig)"
+        else:
+            ende_roh = monatsfrist_ende(ereignis, regel["monate"])
+    # konservativ: frühestes Fristende
+    fruehestes = min(varianten, key=lambda v: v["fristende"])
+    fristende = dt.date.fromisoformat(fruehestes["fristende"])
+    vorfrist = werktage_zurueck(fristende, 7, extra)
+    sicher = werktage_zurueck(fristende, 3, extra)
+        "normen": [regel["norm"], "§ 64 Abs. 1–3 SGG", "§ 37 Abs. 2 SGB X"] + (["§ 66 Abs. 2 SGG"] if rbb == "fehlt" else []),

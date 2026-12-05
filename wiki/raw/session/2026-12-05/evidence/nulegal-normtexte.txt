@@ -1,0 +1,42 @@
+# Тексты норм из nu:legal (recht.nulegal.eu), снимок 2026-12-05
+Источник: nu:legal – recht.nulegal.eu (CC BY 4.0), https://recht.nulegal.eu. Тексты получены инструментом getNorm 2026-12-05. Это nicht-amtliche Lesefassung; verbindlich ist das Bundesgesetzblatt (для § 1 SächsSFG — das Sächsische Gesetz- und Verordnungsblatt).
+Служебные строки nu:legal (Zitiervorschlag, Datenquelle, лицензия) не включены. Включены только абзацы, на которые опирается карточка sozialrecht-sachsen.
+Метаданные версий записаны при снимке и не являются текстом нормы (даты наблюдения, а не даты вступления в силу):
+- SGB X § 26: первое наблюдение 2019-06-10, date_basis archive_floor.
+- SGB X § 37: первое наблюдение 2025-12-31, date_basis observed; версий в архиве 5.
+- SGG § 66: первое наблюдение 2019-06-10, date_basis archive_floor.
+- SächsSFG § 1: in_force_from 2025-05-07, date_basis source_stated.
+
+## § 26 SGB X — Fristen und Termine
+Stand: 04.12.2026 (zuletzt mit der konsolidierten Fassung abgeglichen).
+(1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuches entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.
+(2) Der Lauf einer Frist, die von einer Behörde gesetzt wird, beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt, außer wenn dem Betroffenen etwas anderes mitgeteilt wird.
+(3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, endet die Frist mit dem Ablauf des nächstfolgenden Werktages. Dies gilt nicht, wenn dem Betroffenen unter Hinweis auf diese Vorschrift ein bestimmter Tag als Ende der Frist mitgeteilt worden ist.
+
+## § 37 SGB X — Bekanntgabe des Verwaltungsaktes
+Stand: 04.12.2026 (zuletzt mit der konsolidierten Fassung abgeglichen).
+(2) Ein schriftlicher Verwaltungsakt, der im Inland durch die Post übermittelt wird, gilt am vierten Tag nach der Aufgabe zur Post als bekannt gegeben. Ein Verwaltungsakt, der im Inland oder Ausland elektronisch übermittelt wird, gilt am vierten Tag nach der Absendung als bekannt gegeben. Dies gilt nicht, wenn der Verwaltungsakt nicht oder zu einem späteren Zeitpunkt zugegangen ist; im Zweifel hat die Behörde den Zugang des Verwaltungsaktes und den Zeitpunkt des Zugangs nachzuweisen.
+(2a) Mit Einwilligung des Beteiligten können elektronische Verwaltungsakte bekannt gegeben werden, indem sie dem Beteiligten zum Abruf über öffentlich zugängliche Netze bereitgestellt werden. Die Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Die Behörde hat zu gewährleisten, dass der Abruf nur nach Authentifizierung der berechtigten Person möglich ist und der elektronische Verwaltungsakt von ihr gespeichert werden kann. Ein zum Abruf bereitgestellter Verwaltungsakt gilt am vierten Tag nach Absendung der elektronischen Benachrichtigung über die Bereitstellung des Verwaltungsaktes an die abrufberechtigte Person als bekannt gegeben. Im Zweifel hat die Behörde den Zugang der Benachrichtigung nachzuweisen. Kann die Behörde den von der abrufberechtigten Person bestrittenen Zugang der Benachrichtigung nicht nachweisen, gilt der Verwaltungsakt an dem Tag als bekannt gegeben, an dem die abrufberechtigte Person den Verwaltungsakt abgerufen hat. Das Gleiche gilt, wenn die abrufberechtigte Person unwiderlegbar vorträgt, die Benachrichtigung nicht innerhalb von vier Tagen nach der Absendung erhalten zu haben. Die Möglichkeit einer erneuten Bereitstellung zum Abruf oder der Bekanntgabe auf andere Weise bleibt unberührt.
+(5) Vorschriften über die Bekanntgabe eines Verwaltungsaktes mittels Zustellung bleiben unberührt.
+
+## § 66 SGG
+Stand: 04.12.2026 (zuletzt mit der konsolidierten Fassung abgeglichen).
+(1) Die Frist für ein Rechtsmittel oder einen anderen Rechtsbehelf beginnt nur dann zu laufen, wenn der Beteiligte über den Rechtsbehelf, die Verwaltungsstelle oder das Gericht, bei denen der Rechtsbehelf anzubringen ist, den Sitz und die einzuhaltende Frist schriftlich oder elektronisch belehrt worden ist.
+(2) Ist die Belehrung unterblieben oder unrichtig erteilt, so ist die Einlegung des Rechtsbehelfs nur innerhalb eines Jahres seit Zustellung, Eröffnung oder Verkündung zulässig, außer wenn die Einlegung vor Ablauf der Jahresfrist infolge höherer Gewalt unmöglich war oder eine schriftliche oder elektronische Belehrung dahin erfolgt ist, daß ein Rechtsbehelf nicht gegeben sei. § 67 Abs. 2 gilt für den Fall höherer Gewalt entsprechend.
+
+## § 1 SächsSFG (Sachsen) — Gesetzliche Feiertage
+Stand: 07.05.2025 (konsolidierte Textfassung, kein amtliches Inkrafttretensdatum).
+(1) Gesetzliche Feiertage sind:
+Neujahr (1. Januar),
+Karfreitag,
+Ostermontag,
+Tag der Arbeit (1. Mai),
+Christi Himmelfahrt,
+Pfingstmontag,
+Fronleichnam (nur in den vom Staatsministerium des Innern durch Rechtsverordnung bestimmten Regionen),
+Tag der Deutschen Einheit (3. Oktober),
+Reformationsfest (31. Oktober),
+Buß- und Bettag,
+1. Weihnachtstag (25. Dezember),
+2. Weihnachtstag (26. Dezember).
+(2) Die gesetzlichen Feiertage sind Feiertage im Sinne bundes- und landesrechtlicher Vorschriften.

@@ -987,11 +987,18 @@ def _excerpt(spec: dict, max_lines: int) -> tuple[str, int, int]:
     return "\n".join(shown).rstrip(), len(shown), len(chunk)
 
 
+def _snapshot_from_src(src: str) -> str | None:
+    """Дата снимка — папка raw/…/ГГГГ-ММ-ДД/ в пути источника, если она там есть."""
+    match = re.search(r"/(\d{4}-\d{2}-\d{2})/", src)
+    return match.group(1) if match else None
+
+
 def _render_entry(number: int, spec: dict, excerpt: str, shown: int, total: int) -> str:
     out = [f"\n## [{number}] {spec['label']}"]
     if spec.get("url"):
         out.append(f"- Источник: {spec['url']}")
-    out.append(f"- Снимок: {today()}")
+    snapshot = spec.get("snapshot") or _snapshot_from_src(str(spec.get("src", ""))) or today()
+    out.append(f"- Снимок: {snapshot}")
     if total > shown:
         out.append(f"- Фрагмент обрезан: показаны первые {shown} строк из {total}")
     out += ["- Фрагмент:", "", "````text", excerpt, "````", ""]
